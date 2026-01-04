@@ -1,0 +1,72 @@
+/* Main CSS Entry Point */
+@import 'variables.css';
+
+body {
+    font-family: var(--font-primary, sans-serif);
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color, #f4f4f4);
+    color: var(--text-color, #333);
+}
+
+#app {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+#timer-display {
+    font-size: 4rem;
+    text-align: center;
+    font-weight: bold;
+    color: var(--primary-color, #007bff);
+}
+
+#timer-controls {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    margin: 0 0.5rem;
+    cursor: pointer;
+    background-color: var(--primary-color, #007bff);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.lists-container {
+    display: flex;
+    gap: 2rem;
+}
+
+.list-block {
+    flex: 1;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    padding: 0.5rem;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+}

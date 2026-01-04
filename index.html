@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Automation</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .timer-display {
+            font-size: 4em;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .controls {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .lists-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .lists-container {
+                flex-direction: column;
+            }
+        }
+
+        .list-box {
+            flex: 1;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .routine-selector {
+            margin-bottom: 20px;
+        }
+
+        .selection-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Settings Styles */
+        #settings-toggle {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1000;
+            background: white;
+            padding: 5px;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        #settings-panel {
+            position: fixed;
+            top: 50px;
+            right: 10px;
+            width: 250px;
+            background: white;
+            z-index: 999;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .setting-item {
+            margin-bottom: 15px;
+        }
+
+        .setting-item label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .setting-item input[type="range"] {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="settings-toggle" title="Open Settings">⚙️</div>
+    <div id="settings-panel" class="section" style="display: none;">
+        <h3>Settings</h3>
+        <div class="setting-item">
+            <label>Volume: <span id="volume-value">50</span>%</label>
+            <input type="range" id="volume-slider" min="0" max="100" value="50">
+        </div>
+        <div class="setting-item">
+            <button id="btn-toggle-mute">Mute: Off</button>
+        </div>
+        <button id="btn-save-settings">Save & Close</button>
+    </div>
+
+    <h1>Pomodoro Assistant</h1>
+
+    <div id="routine-selection-area" class="section">
+        <div class="selection-row">
+            <div class="routine-selector">
+                <h3>Everyday Routine: Today's Tasks</h3>
+                <select id="today-select">
+                    <option value="">-- Select Today's Task --</option>
+                </select>
+                <button id="btn-load-today">Load Today's Task</button>
+            </div>
+            <div class="routine-selector" style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px;">
+                <h3>All Household Routines: Deep Cleans</h3>
+                <select id="routine-select">
+                    <option value="">-- Select Other Routine --</option>
+                </select>
+                <button id="btn-load-routine">Load Routine</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="timer-section section">
+        <div id="timer-display" class="timer-display">25:00</div>
+        <div class="controls">
+            <button id="btn-start">Start</button>
+            <button id="btn-pause">Pause</button>
+            <button id="btn-reset">Reset</button>
+            <button id="btn-end-session">End Session</button>
+        </div>
+        <div style="text-align: center;">
+            <button id="btn-mode-pomodoro">Pomodoro</button>
+            <button id="btn-mode-short">Short Break</button>
+            <button id="btn-mode-long">Long Break</button>
+        </div>
+    </div>
+
+    <div class="lists-container">
+        <div class="list-box section">
+            <h3>Tasks</h3>
+            <div id="tasks-list"></div>
+            <div>
+                <input type="text" id="input-task" placeholder="New task...">
+                <button id="btn-add-task">Add</button>
+            </div>
+
+            <h4>Completed</h4>
+            <div id="tasks-completed-list"></div>
+        </div>
+        <div id="supplies-box" class="list-box section">
+            <h3>Supplies</h3>
+            <div id="supplies-list"></div>
+            <div>
+                <input type="text" id="input-supply" placeholder="New supply...">
+                <button id="btn-add-supply">Add</button>
+            </div>
+
+            <h4>Collected</h4>
+            <div id="supplies-completed-list"></div>
+        </div>
+    </div>
+
+    <div class="session-controls section">
+        <button id="btn-suspend">Suspend Session</button>
+        <button id="btn-resume" style="display:none;">Resume Session</button>
+        <button id="btn-complete-session">The dishes are done, man</button>
+        <span id="session-status"></span>
+    </div>
+
+    <script type="module">
+        import { ui } from './src/modules/ui.js?v=4';
+        document.addEventListener('DOMContentLoaded', () => {
+            ui.init();
+        });
+    </script>
+</body>
+
+</html>
