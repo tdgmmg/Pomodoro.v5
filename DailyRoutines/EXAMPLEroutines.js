@@ -7,8 +7,8 @@ const PREDEFINED_ROUTINES = [
         id: 'Restart',
         name: 'Restart',
         displayName: 'Restart',
-        frequency: 'daily',
-        schedule: { type: 'daily', time: 'morning' },
+        frequency: 'monthly',
+        schedule: { type: 'monthly', weekOfMonth: 6, dayOfWeek: 6 }, //test
         tasks: [
             'Shut Down Browsers/Applications',
 
@@ -26,8 +26,8 @@ const PREDEFINED_ROUTINES = [
         id: 'Put awayLaundry',
         name: 'Put awayLaundry',
         displayName: 'Put awayLaundry',
-        frequency: 'daily',
-        schedule: { type: 'daily', time: 'morning' },
+        frequency: 'monthly',
+        schedule: { type: 'monthly', weekOfMonth: 6, dayOfWeek: 6 }, //test
         tasks: [
             'Sort clothes',
             'Restock work out bag',
@@ -56,8 +56,8 @@ const PREDEFINED_ROUTINES = [
         id: 'KickStart',
         name: 'KickStart',
         displayName: 'KickStart',
-        frequency: 'daily',
-        schedule: { type: 'daily', time: 'morning' },
+        frequency: 'monthly',
+        schedule: { type: 'monthly', weekOfMonth: 6, dayOfWeek: 6 }, //test
         tasks: [
             'hype song/ video',
             'stealth ab games',
