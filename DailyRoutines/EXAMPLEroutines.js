@@ -3,6 +3,78 @@ import { supplies } from './supplies.js';
 
 const PREDEFINED_ROUTINES = [
     // DAILY ROUTINES
+        {
+        id: 'Restart',
+        name: 'Restart',
+        displayName: 'Restart',
+        frequency: {},
+        schedule: {},
+        tasks: [
+            'Shut Down Browsers/Applications',
+
+            'Open Necessary Project Tab',
+            'Update Focus List',
+            'Trigger Update/Audit',
+            'Affirmations/Goals',
+            'Productive Procrastination Selected'
+        ],
+        supplies: [
+            'https://tdgmmg.github.io/Pomodoro.v5/'
+        ]
+    },
+        {
+        id: 'Put awayLaundry',
+        name: 'Put awayLaundry',
+        displayName: 'Put awayLaundry',
+        frequency: {},
+        schedule: {},
+        tasks: [
+            'Sort clothes',
+            'Restock work out bag',
+            'Restock disc golf bag',
+            'Hang shirts',
+            'Hang pants',
+            'Fold t shirts',
+            'Fold underwear',
+            'Fold Socks',
+            'Fold Towels',
+            'Put Away Sorting boxes',
+            'Restore Hamper',
+            'Restore Laundry Basket',
+            'Put Dry Cleaning in the car',
+            'Fill out clothes restock'
+        ],
+        supplies: [
+            'Hangers',
+            'Gym Bags',
+            'DG Bag',
+            'Sorting Baskets',
+            'packing cubes'
+        ]
+    },
+        {
+        id: 'KickStart',
+        name: 'KickStart',
+        displayName: 'KickStart',
+        frequency: {},
+        schedule: {},
+        tasks: [
+            'hype song/ video',
+            'stealth ab games',
+            'gorilla bow',
+            'jump rope',
+            'gratitudes/affirmations',
+            'goals',
+            'quick dump'
+        ],
+        supplies: [
+            'Timer',
+            'dump standby',
+            'clear intake table',
+            'clear work areas',
+            'create environment'
+        ]
+    },
     {
         id: 'morning_routine',
         name: 'Morning Routine',
